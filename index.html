@@ -326,6 +326,9 @@
     }
 
     .masa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -336,6 +339,14 @@
       font-weight: 600;
       color: var(--dark);
       box-shadow: 6px 6px 16px var(--neu-dark), -4px -4px 12px var(--neu-light);
+    }
+
+    .corn-mini {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex-shrink: 0;
+      vertical-align: middle;
     }
 
     .filters {
@@ -512,6 +523,9 @@
     }
 
     .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(250, 243, 236, 0.72);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.65);
@@ -937,7 +951,16 @@
         <h2>Nuestro Menú</h2>
       </div>
 
-      <div class="masa-badge">🌽 Masa de maíz</div>
+      <div class="masa-badge">
+        <img
+          src="https://i.ibb.co/vvJn3LVB/mazorca-maiz-aislado-923558-1991-1.png"
+          alt="Maíz"
+          class="corn-mini"
+          loading="lazy"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌽'}))"
+        />
+        <span>Masa de maíz</span>
+      </div>
     </div>
 
     <div class="filters">
@@ -1001,6 +1024,7 @@
 
   <script>
     const PUPUSA_IMG = 'https://i.ibb.co/x8Y2C2Bc/7ceb58b5-25da-4031-9718-f9e2d6af3faf.png';
+    const CORN_IMG = 'https://i.ibb.co/vvJn3LVB/mazorca-maiz-aislado-923558-1991-1.png';
 
     const products = [
       // ESPECIALIDADES (PNG sin fondo)
@@ -1124,7 +1148,9 @@
           </div>
           <div class="card-footer">
             <span class="tag">
-              ${item.category === 'especialidades' ? '🌽 Maíz' : 'Bebida'}
+              ${item.category === 'especialidades'
+                ? `<img src="${CORN_IMG}" alt="Maíz" class="corn-mini" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌽'}))" /> Maíz`
+                : 'Bebida'}
             </span>
             <button class="add-btn" onclick="addToCart('${item.id}')">+ Agregar</button>
           </div>
