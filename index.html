@@ -28,6 +28,7 @@
       --radius: 20px;
       --neu-light: rgba(255, 255, 255, 0.92);
       --neu-dark: rgba(166, 138, 115, 0.28);
+      --price-font: 'Math Sans', 'Inter', sans-serif;
     }
 
     * {
@@ -324,47 +325,17 @@
       color: var(--dark);
     }
 
-    .masa-selector {
-      background: rgba(255, 255, 255, 0.68);
+    .masa-badge {
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
-      padding: 6px 8px 6px 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 6px 6px 16px var(--neu-dark), -4px -4px 12px var(--neu-light);
-    }
-
-    .masa-selector span {
-      font-size: 0.85rem;
+      padding: 8px 18px;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--muted);
-    }
-
-    .masa-btn {
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      background: linear-gradient(145deg, #fffaf4, #f2e5d8);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      box-shadow: 3px 3px 8px var(--neu-dark), -3px -3px 7px var(--neu-light);
-      transition: all 0.18s ease;
-    }
-
-    .masa-btn:active {
-      transform: scale(0.95);
-      box-shadow: inset 2px 2px 6px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
-    }
-
-    .masa-btn.active {
-      background: linear-gradient(145deg, #f8b26a, #e29346);
       color: var(--dark);
-      box-shadow: inset 2px 2px 6px rgba(130, 72, 18, 0.25), 2px 2px 8px rgba(243, 164, 91, 0.35);
+      box-shadow: 6px 6px 16px var(--neu-dark), -4px -4px 12px var(--neu-light);
     }
 
     .filters {
@@ -497,9 +468,10 @@
     }
 
     .price {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--price-font);
       font-size: 1.35rem;
-      font-weight: 700;
+      font-weight: 400;
+      letter-spacing: -0.02em;
       color: var(--accent);
       display: block;
     }
@@ -633,6 +605,11 @@
 
     .floating-divider {
       opacity: 0.5;
+    }
+
+    #floatTotal {
+      font-family: var(--price-font);
+      font-weight: 400;
     }
 
     /* CART DRAWER */
@@ -795,8 +772,9 @@
     .item-subtotal {
       min-width: 58px;
       text-align: right;
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-family: var(--price-font);
+      font-weight: 400;
+      font-size: 0.96rem;
     }
 
     .drawer-footer {
@@ -854,7 +832,8 @@
 
     .summary-total span:last-child {
       color: var(--accent);
-      font-family: 'Playfair Display', serif;
+      font-family: var(--price-font);
+      font-weight: 400;
       font-size: 1.4rem;
     }
 
@@ -936,7 +915,7 @@
         <div class="hero-pill">🇸🇻 Auténtico sabor de Atiquizaya, El Salvador</div>
         <h1>Pupusería <em>La Quinta</em></h1>
         <p>
-          Pupusas hechas a mano al instante, con masa de maíz o arroz. Servidas bien calientes con nuestro curtido artesanal y salsa roja de tomate.
+          Pupusas hechas a mano al instante con masa de maíz. Servidas bien calientes con nuestro curtido artesanal y salsa roja de tomate.
         </p>
 
         <div class="hero-info">
@@ -958,11 +937,7 @@
         <h2>Nuestro Menú</h2>
       </div>
 
-      <div class="masa-selector">
-        <span>Masa preferida:</span>
-        <button class="masa-btn active" data-masa="Maíz" onclick="setMasa('Maíz')">🌽 Maíz</button>
-        <button class="masa-btn" data-masa="Arroz" onclick="setMasa('Arroz')">🍚 Arroz</button>
-      </div>
+      <div class="masa-badge">🌽 Masa de maíz</div>
     </div>
 
     <div class="filters">
@@ -1032,7 +1007,7 @@
       {
         id: 'revuelta',
         name: 'Revuelta',
-        price: 0.85,
+        price: 0.50,
         category: 'especialidades',
         icon: '🫓',
         image: PUPUSA_IMG,
@@ -1042,7 +1017,7 @@
       {
         id: 'frijol-queso',
         name: 'Frijol con Queso',
-        price: 0.80,
+        price: 0.50,
         category: 'especialidades',
         icon: '🫘',
         image: PUPUSA_IMG,
@@ -1051,7 +1026,7 @@
       {
         id: 'chicharron-queso',
         name: 'Chicharrón con Queso',
-        price: 0.90,
+        price: 0.75,
         category: 'especialidades',
         icon: '🥩',
         image: PUPUSA_IMG,
@@ -1060,7 +1035,7 @@
       {
         id: 'mora-queso',
         name: 'Mora con Queso',
-        price: 0.85,
+        price: 0.75,
         category: 'especialidades',
         icon: '🌿',
         image: PUPUSA_IMG,
@@ -1069,7 +1044,7 @@
       {
         id: 'queso-loroco',
         name: 'Queso con Loroco',
-        price: 0.90,
+        price: 0.75,
         category: 'especialidades',
         icon: '🌱',
         image: PUPUSA_IMG,
@@ -1114,16 +1089,8 @@
       }
     ];
 
-    let currentMasa = 'Maíz';
     let currentFilter = 'todas';
     let cart = [];
-
-    function setMasa(masa) {
-      currentMasa = masa;
-      document.querySelectorAll('.masa-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.masa === masa);
-      });
-    }
 
     function setFilter(filter) {
       currentFilter = filter;
@@ -1157,7 +1124,7 @@
           </div>
           <div class="card-footer">
             <span class="tag">
-              ${item.category === 'especialidades' ? '🌽 Maíz o 🍚 Arroz' : 'Bebida'}
+              ${item.category === 'especialidades' ? '🌽 Maíz' : 'Bebida'}
             </span>
             <button class="add-btn" onclick="addToCart('${item.id}')">+ Agregar</button>
           </div>
@@ -1167,28 +1134,23 @@
 
     function addToCart(id) {
       const product = products.find(p => p.id === id);
-      const masa = product.category === 'especialidades' ? currentMasa : null;
-      const key = masa ? `${id}-${masa}` : id;
-
-      const existing = cart.find(item => item.key === key);
+      const existing = cart.find(item => item.id === id);
       if (existing) {
         existing.qty += 1;
       } else {
         cart.push({
-          key,
           id: product.id,
           name: product.name,
           price: product.price,
           category: product.category,
-          masa,
           qty: 1
         });
       }
       updateCartUI();
     }
 
-    function changeQty(key, delta) {
-      const index = cart.findIndex(item => item.key === key);
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
       if (index === -1) return;
       cart[index].qty += delta;
       if (cart[index].qty <= 0) {
@@ -1223,12 +1185,12 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <strong>${item.name}</strong>
-            <small>${item.masa ? `Masa de ${item.masa} · ` : ''}$${item.price.toFixed(2)} c/u</small>
+            <small>$${item.price.toFixed(2)} c/u</small>
           </div>
           <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
             <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
             <span class="item-subtotal">$${(item.price * item.qty).toFixed(2)}</span>
           </div>
         </div>
@@ -1250,8 +1212,7 @@
       cart.forEach(item => {
         const subtotal = item.price * item.qty;
         total += subtotal;
-        const masaTexto = item.masa ? ` (Masa de ${item.masa})` : '';
-        mensaje += `• ${item.qty}x ${item.name}${masaTexto} - $${subtotal.toFixed(2)}\n`;
+        mensaje += `• ${item.qty}x ${item.name} - $${subtotal.toFixed(2)}\n`;
       });
 
       mensaje += `\nCurtido y salsa de la casa: Gratis`;
